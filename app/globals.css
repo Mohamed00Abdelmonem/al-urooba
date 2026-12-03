@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  --cobalt-deep: #133B63;
+  --cobalt-royal: #155B9E;
+  --cobalt-bright: #1D6FB8;
+  --gold-amber: #E5A91A;
+  --gold-deep: #B8830B;
+  --surface-alabaster: #F7FAFD;
+  --surface-steel: #EDF3F9;
+  --border-hairline: #CBD9E8;
+  --white: #FFFFFF;
+}
+
+@theme inline {
+  --color-cobalt-deep: #133B63;
+  --color-cobalt-royal: #155B9E;
+  --color-cobalt-bright: #1D6FB8;
+  --color-gold-amber: #E5A91A;
+  --color-gold-deep: #B8830B;
+  --color-surface-alabaster: #F7FAFD;
+  --color-surface-steel: #EDF3F9;
+  --color-border-hairline: #CBD9E8;
+  --font-en: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-ar: var(--font-alexandria), var(--font-ibm-plex-arabic), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #133B63;
+  color: #133B63;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #F7FAFD;
+  color: #133B63;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[dir="ltr"] body {
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-alexandria), var(--font-ibm-plex-arabic), system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+[dir="ltr"] h1,
+[dir="ltr"] h2,
+[dir="ltr"] h3,
+[dir="ltr"] h4 {
+  letter-spacing: -0.02em;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  letter-spacing: normal;
+  line-height: 1.24;
+}
+
+/* Subtle architectural grid backgrounds */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-industrial-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 76, 129, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 76, 129, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* SmartSpace-inspired Taste-Skill Motion Micro-Interactions */
+button:not(:disabled),
+.btn-step {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+button:not(:disabled):hover,
+.btn-step:hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active,
+.btn-step:active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.taste-frame {
+  overflow: hidden;
+  position: relative;
+}
+
+.taste-frame img,
+.taste-zoom {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.taste-frame:hover img,
+.group:hover .taste-zoom {
+  transform: scale(1.03);
+}
+
+.taste-card {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s ease,
+    border-color 0.2s ease;
+  will-change: transform;
+}
+
+.taste-card:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes telemetryFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-telemetry-float {
+  animation: telemetryFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-telemetry-float {
+    animation: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #133B63;
+}
+::-webkit-scrollbar-thumb {
+  background: #155B9E;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E5A91A;
+}
