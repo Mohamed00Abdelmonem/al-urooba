@@ -5,7 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
 import type { Dictionary } from "@/i18n";
 import { asset } from "@/lib/asset";
-import { RevealSection } from "@/components/animations/MotionPrimitives";
+import {
+  RevealSection,
+  Tilt3DCard,
+} from "@/components/animations/MotionPrimitives";
 
 type ServiceItem = Dictionary["services"]["items"][number];
 
@@ -52,16 +55,18 @@ export function ServicesSection({
           {dict.items.map((service, index) => {
             const isFeatured = index < 2;
             return (
-              <motion.article
+              <motion.div
                 key={service.id}
                 initial={{ opacity: 0.92, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.02 }}
                 transition={{ duration: 0.5, delay: index * 0.06 }}
-                className={`group taste-card rounded-2xl bg-[#F7FAFD] border border-[#CBD9E8] hover:border-[#155B9E] flex flex-col justify-between overflow-hidden shadow-xs ${
+                className={
                   isFeatured ? "lg:col-span-6" : "lg:col-span-6 xl:col-span-3"
-                }`}
+                }
               >
+                <Tilt3DCard className="h-full">
+                  <article className="h-full group taste-card rounded-2xl bg-[#F7FAFD] border border-[#CBD9E8] hover:border-[#155B9E] flex flex-col justify-between overflow-hidden shadow-xs">
                 <div>
                   {/* Image Container */}
                   <div
@@ -118,7 +123,9 @@ export function ServicesSection({
                     <ArrowUpRight className="w-4 h-4 text-[#E5A91A] rtl:rotate-[-90deg]" />
                   </button>
                 </div>
-              </motion.article>
+                  </article>
+                </Tilt3DCard>
+              </motion.div>
             );
           })}
         </div>

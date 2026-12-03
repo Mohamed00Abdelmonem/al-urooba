@@ -5,7 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Info, MapPin, Building2, X, Check } from "lucide-react";
 import type { Dictionary } from "@/i18n";
 import { asset } from "@/lib/asset";
-import { RevealSection } from "@/components/animations/MotionPrimitives";
+import {
+  RevealSection,
+  Tilt3DCard,
+} from "@/components/animations/MotionPrimitives";
 
 type ProjectItem = Dictionary["projects"]["items"][number];
 
@@ -58,7 +61,7 @@ export function ProjectsSection({ dict }: { dict: Dictionary["projects"] }) {
             </p>
           </RevealSection>
 
-          {/* Pill Filter Tabs */}
+          {/* Sliding Pill Filter Tabs */}
           <div className="flex flex-wrap gap-2">
             {filterKeys.map((tab) => {
               const active = filter === tab.key;
@@ -67,13 +70,20 @@ export function ProjectsSection({ dict }: { dict: Dictionary["projects"] }) {
                   key={tab.key}
                   type="button"
                   onClick={() => setFilter(tab.key)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                  className={`relative px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#133B63] text-white border-[#133B63]"
+                      ? "text-white border-[#133B63]"
                       : "bg-white text-[#133B63] border-[#CBD9E8] hover:border-[#155B9E]"
                   }`}
                 >
-                  {tab.label}
+                  {active && (
+                    <motion.span
+                      layoutId="projectFilterPill"
+                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-[#133B63] -z-0"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}
@@ -92,16 +102,19 @@ export function ProjectsSection({ dict }: { dict: Dictionary["projects"] }) {
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
-              <motion.article
+              <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0.92, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35 }}
-                onClick={() => setSelectedProject(project)}
-                className="group taste-card cursor-pointer rounded-2xl bg-[#133B63] text-white overflow-hidden border border-[#1A3554] hover:border-[#E5A91A] transition-colors flex flex-col shadow-md"
               >
+                <Tilt3DCard className="h-full">
+                  <article
+                    onClick={() => setSelectedProject(project)}
+                    className="h-full group taste-card cursor-pointer rounded-2xl bg-[#133B63] text-white overflow-hidden border border-[#1A3554] hover:border-[#E5A91A] transition-colors flex flex-col shadow-md"
+                  >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#174675] taste-frame">
                   <img
                     src={asset(project.image)}
@@ -141,7 +154,9 @@ export function ProjectsSection({ dict }: { dict: Dictionary["projects"] }) {
                     <ArrowUpRight className="w-4 h-4 text-[#E5A91A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:rotate-[-90deg]" />
                   </div>
                 </div>
-              </motion.article>
+                  </article>
+                </Tilt3DCard>
+              </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>

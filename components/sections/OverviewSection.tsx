@@ -7,6 +7,7 @@ import {
   RevealSection,
   ImageRevealMask,
   ScrollScaleFrame,
+  ParallaxFloat,
   StaggerGroup,
   StaggerItem,
 } from "@/components/animations/MotionPrimitives";
@@ -52,8 +53,11 @@ export function OverviewSection({ dict }: { dict: Dictionary["overview"] }) {
                   <span>{dict.imageCaptionBadge}</span>
                 </div>
 
-                {/* Floating Glassmorphic Engineering Card */}
-                <div className="absolute bottom-4 end-4 z-10 p-4 rounded-xl bg-white/95 backdrop-blur-xl border border-[#CBD9E8] max-w-[320px] shadow-xl animate-telemetry-float">
+                {/* Floating Glassmorphic Engineering Card with Scroll Parallax */}
+                <ParallaxFloat
+                  offset={12}
+                  className="absolute bottom-4 end-4 z-10 p-4 rounded-xl bg-white/95 backdrop-blur-xl border border-[#CBD9E8] max-w-[320px] shadow-xl animate-telemetry-float"
+                >
                   <div className="flex items-center justify-between gap-3 mb-1">
                     <p className="font-bold text-sm text-[#133B63]">
                       {dict.imageCaptionTitle}
@@ -65,7 +69,7 @@ export function OverviewSection({ dict }: { dict: Dictionary["overview"] }) {
                   <p className="text-xs text-[#3E526A] leading-snug">
                     {dict.imageCaptionSub}
                   </p>
-                </div>
+                </ParallaxFloat>
               </div>
             </ImageRevealMask>
           </div>

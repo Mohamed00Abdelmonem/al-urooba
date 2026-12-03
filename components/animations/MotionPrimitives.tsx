@@ -381,17 +381,173 @@ export function SvgPowerTraceDivider() {
         className="w-full h-6"
         preserveAspectRatio="none"
       >
-        <motion.path
-          d="M 0 12 L 520 12 L 540 4 L 580 20 L 600 12 L 1440 12"
-          stroke="#E5A91A"
-          strokeWidth="1.5"
-          strokeOpacity="0.65"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 1.4, ease: INDUSTRIAL_EASE }}
-        />
+      <motion.path
+        d="M 0 12 L 520 12 L 540 4 L 580 20 L 600 12 L 1440 12"
+        stroke="#E5A91A"
+        strokeWidth="1.5"
+        strokeOpacity="0.65"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 1.4, ease: INDUSTRIAL_EASE }}
+      />
       </svg>
+    </div>
+  );
+}
+
+/**
+ * 3D Perspective Tilt Card with Specular Sheen (Awwwards 3D & Hover Animation)
+ */
+export function Tilt3DCard({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+
+  const springX = useSpring(rotateX, { stiffness: 200, damping: 24 });
+  const springY = useSpring(rotateY, { stiffness: 200, damping: 24 });
+  const glare = useMotionTemplate`radial-gradient(260px circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.16), transparent 70%)`;
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    rotateY.set((px - 0.5) * 6);
+    rotateX.set(-(py - 0.5) * 6);
+    glareX.set(px * 100);
+    glareY.set(py * 100);
+  };
+
+  const handleLeave = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
+
+  return (
+    <motion.div
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={
+        shouldReduceMotion
+          ? undefined
+          : {
+              rotateX: springX,
+              rotateY: springY,
+              transformPerspective: 1000,
+            }
+      }
+      className={`relative group ${className}`}
+    >
+      {!shouldReduceMotion && (
+        <motion.div
+          style={{ background: glare }}
+          className="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"
+        />
+      )}
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Scroll-Linked Vertical Parallax Wrapper (Awwwards Scroll Animation)
+ */
+export function ParallaxFloat({
+  children,
+  className = "",
+  offset = 18,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  offset?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
+
+  return (
+    <motion.div
+      ref={ref}
+      style={shouldReduceMotion ? undefined : { y }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Ambient Drifting Background Glow Orbs (Awwwards Background Animation)
+ */
+export function BackgroundAmbientGlow() {
+  const shouldReduceMotion = useReducedMotion();
+  if (shouldReduceMotion) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden z-0"
+    >
+      <motion.div
+        animate={{
+          x: [0, 40, -20, 0],
+          y: [0, -30, 20, 0],
+          scale: [1, 1.08, 0.95, 1],
+        }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -top-24 -start-24 w-[420px] h-[420px] rounded-full bg-[#1D6FB8]/25 blur-[110px]"
+      />
+      <motion.div
+        animate={{
+          x: [0, -35, 25, 0],
+          y: [0, 35, -20, 0],
+          scale: [1, 0.94, 1.06, 1],
+        }}
+        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -bottom-24 -end-24 w-[380px] h-[380px] rounded-full bg-[#E5A91A]/12 blur-[110px]"
+      />
+    </div>
+  );
+}
+
+/**
+ * Animated SVG Power Frequency Bars (Awwwards SVG Animation)
+ */
+export function SvgWaveformIndicator() {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <div className="inline-flex items-end gap-[3px] h-3.5" aria-hidden="true">
+      {[0, 1, 2, 3].map((bar) => (
+        <motion.span
+          key={bar}
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { scaleY: [0.35, 1, 0.45, 0.9, 0.35] }
+          }
+          transition={{
+            duration: 1.2 + bar * 0.22,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          style={{ originY: 1 }}
+          className="w-[2.5px] h-full bg-[#E5A91A] rounded-full"
+        />
+      ))}
     </div>
   );
 }

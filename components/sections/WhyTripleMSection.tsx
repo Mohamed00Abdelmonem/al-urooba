@@ -7,6 +7,7 @@ import {
   StaggerGroup,
   StaggerItem,
   SpotlightCard,
+  BackgroundAmbientGlow,
 } from "@/components/animations/MotionPrimitives";
 
 export function WhyTripleMSection({
@@ -17,8 +18,9 @@ export function WhyTripleMSection({
   industries: Dictionary["industries"];
 }) {
   return (
-    <section className="bg-[#155B9E] text-white py-10 lg:py-16 border-b border-white/15">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <section className="relative bg-[#155B9E] text-white py-10 lg:py-16 border-b border-white/15 overflow-hidden">
+      <BackgroundAmbientGlow />
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header Strip */}
         <div className="flex items-center justify-between pb-4 mb-6 lg:mb-8 border-b border-white/20">
           <div className="flex items-center gap-2.5">

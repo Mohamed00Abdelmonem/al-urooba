@@ -8,6 +8,8 @@ import { asset } from "@/lib/asset";
 import {
   RevealSection,
   MagneticButton,
+  BackgroundAmbientGlow,
+  SvgWaveformIndicator,
 } from "@/components/animations/MotionPrimitives";
 
 export function TamsSection({
@@ -26,8 +28,7 @@ export function TamsSection({
       id="tams"
       className="relative bg-[#133B63] text-white py-10 lg:py-16 overflow-hidden bg-industrial-grid border-b border-white/10"
     >
-      {/* SmartSpace-style Subtle Ambient Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[420px] bg-[#1D6FB8]/20 blur-[130px] pointer-events-none rounded-full" />
+      <BackgroundAmbientGlow />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header Strip */}
@@ -104,18 +105,19 @@ export function TamsSection({
           <div className="lg:col-span-7">
             <div className="bg-[#174675] rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
               <div className="px-4 sm:px-6 py-3.5 bg-[#0F2E4F] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <Activity className="w-4 h-4 text-[#E5A91A]" />
                   <span className="text-xs font-bold tracking-widest uppercase text-[#EDF3F9]">
                     TAMS · DIAGNOSTIC WORKSPACE
                   </span>
+                  <SvgWaveformIndicator />
                 </div>
                 <span className="text-[11px] font-mono text-[#E5A91A]/90">
                   IEC / IEEE · DGA ENGINE
                 </span>
               </div>
 
-              {/* Module Tabs */}
+              {/* Sliding Module Tabs */}
               <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-white/10 bg-[#133B63]/60">
                 {dict.tabs.map((tab) => {
                   const isActive = tab.id === activeTab.id;
@@ -124,13 +126,24 @@ export function TamsSection({
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTabId(tab.id)}
-                      className={`px-3 py-3 text-xs font-semibold text-start transition-colors border-b-2 cursor-pointer ${
+                      className={`relative px-3 py-3 text-xs font-semibold text-start transition-colors cursor-pointer ${
                         isActive
-                          ? "border-[#E5A91A] text-white bg-[#155B9E]/40"
-                          : "border-transparent text-[#EDF3F9]/65 hover:text-white hover:bg-white/5"
+                          ? "text-white bg-[#155B9E]/40"
+                          : "text-[#EDF3F9]/65 hover:text-white hover:bg-white/5"
                       }`}
                     >
-                      {tab.label}
+                      <span>{tab.label}</span>
+                      {isActive && (
+                        <motion.span
+                          layoutId="tamsActiveTab"
+                          transition={{
+                            type: "spring",
+                            stiffness: 340,
+                            damping: 30,
+                          }}
+                          className="absolute bottom-0 inset-x-0 h-[2px] bg-[#E5A91A]"
+                        />
+                      )}
                     </button>
                   );
                 })}
