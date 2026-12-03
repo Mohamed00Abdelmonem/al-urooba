@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   basePath: isGithubPages ? "/al-urouba" : "",
-  assetPrefix: isGithubPages ? "/al-urouba/" : undefined,
   images: {
     unoptimized: true,
   },
