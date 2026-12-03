@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { Dictionary } from "@/i18n";
+import { asset } from "@/lib/asset";
 import {
   RevealSection,
   ImageRevealMask,
@@ -38,7 +39,7 @@ export function OverviewSection({ dict }: { dict: Dictionary["overview"] }) {
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#133B63] shadow-lg border border-[#CBD9E8] taste-frame">
                 <ScrollScaleFrame className="w-full h-full">
                   <img
-                    src="/images/industrial/substation-hero.jpg"
+                    src={asset("/images/industrial/substation-hero.jpg")}
                     alt="High-voltage electrical substation and power transformer facility"
                     className="w-full h-full object-cover"
                   />

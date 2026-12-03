@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cpu, ArrowUpRight, Activity } from "lucide-react";
 import type { Dictionary } from "@/i18n";
+import { asset } from "@/lib/asset";
 import {
   RevealSection,
   MagneticButton,
@@ -147,7 +148,7 @@ export function TamsSection({
                   >
                     <div className="relative aspect-[16/10] rounded-xl bg-[#0F2E4F] border border-white/10 overflow-hidden mb-5">
                       <img
-                        src={activeTab.image}
+                        src={asset(activeTab.image)}
                         alt={activeTab.imageAlt}
                         className="w-full h-full object-contain bg-[#0F2E4F]"
                       />

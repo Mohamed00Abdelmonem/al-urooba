@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
 import type { Dictionary } from "@/i18n";
+import { asset } from "@/lib/asset";
 import { RevealSection } from "@/components/animations/MotionPrimitives";
 
 type ServiceItem = Dictionary["services"]["items"][number];
@@ -69,7 +70,7 @@ export function ServicesSection({
                     }`}
                   >
                     <img
-                      src={service.image}
+                      src={asset(service.image)}
                       alt={service.imageAlt}
                       className="w-full h-full object-cover"
                     />
@@ -143,7 +144,7 @@ export function ServicesSection({
             >
               <div className="relative h-52 sm:h-64 bg-[#133B63] shrink-0">
                 <img
-                  src={activeService.image}
+                  src={asset(activeService.image)}
                   alt={activeService.imageAlt}
                   className="w-full h-full object-cover"
                 />

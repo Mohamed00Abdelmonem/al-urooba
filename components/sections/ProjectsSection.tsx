@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Info, MapPin, Building2, X, Check } from "lucide-react";
 import type { Dictionary } from "@/i18n";
+import { asset } from "@/lib/asset";
 import { RevealSection } from "@/components/animations/MotionPrimitives";
 
 type ProjectItem = Dictionary["projects"]["items"][number];
@@ -103,7 +104,7 @@ export function ProjectsSection({ dict }: { dict: Dictionary["projects"] }) {
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#174675] taste-frame">
                   <img
-                    src={project.image}
+                    src={asset(project.image)}
                     alt={project.imageAlt}
                     className="w-full h-full object-cover"
                   />
@@ -165,7 +166,7 @@ export function ProjectsSection({ dict }: { dict: Dictionary["projects"] }) {
             >
               <div className="relative h-56 bg-[#133B63] shrink-0">
                 <img
-                  src={selectedProject.image}
+                  src={asset(selectedProject.image)}
                   alt={selectedProject.imageAlt}
                   className="w-full h-full object-cover"
                 />

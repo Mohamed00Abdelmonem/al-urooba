@@ -25,6 +25,7 @@ import {
   Layers,
 } from "lucide-react";
 import type { Dictionary } from "@/i18n";
+import { asset } from "@/lib/asset";
 import {
   MagneticButton,
   SvgCircuitOverlay,
@@ -140,7 +141,7 @@ export function HeroSection({ dict }: { dict: Dictionary["hero"] }) {
         {/* Subtle Architectural Background Image */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
-            src="/images/industrial/power-transformer.jpg"
+            src={asset("/images/industrial/power-transformer.jpg")}
             alt="High-voltage power transformer bushings background"
             className="w-full h-full object-cover object-center opacity-30 scale-105"
           />
@@ -361,7 +362,7 @@ export function HeroSection({ dict }: { dict: Dictionary["hero"] }) {
             <div className="relative w-full h-full min-h-[300px] sm:min-h-[430px]">
               <video
                 ref={videoRef}
-                src="/videos/hero-showcase.mp4"
+                src={asset("/videos/hero-showcase.mp4")}
                 autoPlay
                 muted={isMuted}
                 loop
@@ -444,7 +445,7 @@ export function HeroSection({ dict }: { dict: Dictionary["hero"] }) {
               <AnimatePresence mode="wait">
                 <motion.img
                   key={currentSlide.id}
-                  src={currentSlide.image}
+                  src={asset(currentSlide.image)}
                   alt={currentSlide.title}
                   initial={{ opacity: 0.35, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}

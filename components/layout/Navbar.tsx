@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Globe, ArrowUpRight } from "lucide-react";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/i18n/config";
+import { asset } from "@/lib/asset";
 import { MagneticButton } from "@/components/animations/MotionPrimitives";
 
 interface NavbarProps {
@@ -60,7 +61,7 @@ export function Navbar({ dict, locale }: NavbarProps) {
         >
           <div className="w-11 h-11 rounded-full bg-white border border-[#CBD9E8] p-0.5 overflow-hidden shadow-xs group-hover:border-[#155B9E] transition-colors">
             <img
-              src="/images/alurooba-logo.jpg"
+              src={asset("/images/alurooba-logo.jpg")}
               alt="Al-Urooba International"
               className="w-full h-full object-contain rounded-full"
             />

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Dictionary } from "@/i18n";
+import { asset } from "@/lib/asset";
 
 export function Footer({ dict }: { dict: Dictionary }) {
   return (
@@ -11,7 +12,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-white p-0.5 overflow-hidden shrink-0">
                 <img
-                  src="/images/alurooba-logo.jpg"
+                  src={asset("/images/alurooba-logo.jpg")}
                   alt="Al-Urooba International"
                   className="w-full h-full object-contain rounded-full"
                 />
